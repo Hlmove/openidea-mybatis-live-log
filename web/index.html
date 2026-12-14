@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- @author houjinbao -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyBatis Live Log</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div id="state" role="status"><i></i><span id="status">正在连接</span></div>
+    <div class="counter" title="从上次重置或清空后开始统计。重复 SQL 每次都计数，搜索不会改变本轮总数。">
+      本轮 SQL <b id="count">0</b> 条
+    </div>
+    <button id="reset" title="保留所有记录，本轮计数归零，下一条 SQL 从 1 开始编号" type="button">
+      <svg viewBox="0 0 16 16"><path d="M2 2v4h4M2.4 6A5.8 5.8 0 1 1 3 11"/></svg>重置计数
+    </button>
+    <button id="pause" title="暂停时丢弃新日志，不补录" type="button">
+      <svg viewBox="0 0 16 16"><path id="toggleIcon" d="M5 3v10M11 3v10" stroke-width="2.5"/></svg>
+      <span id="toggleText">暂停</span>
+    </button>
+    <button id="clear" title="清空本窗口全部记录、修改内容、筛选条件与计数" type="button">
+      <svg viewBox="0 0 16 16"><path d="M2 4h12M6 4V2h4v2M4 4l.6 10h6.8L12 4M7 7v4M9 7v4"/></svg>清空
+    </button>
+    <div class="filters">
+      <label class="type-filter" title="按原始日志的 SQL 类型筛选">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13L10 8v4l-4 2V8z"/></svg>
+        <select id="type" aria-label="SQL 类型">
+          <option value="">全部类型</option>
+          <option>SELECT</option>
+          <option>INSERT</option>
+          <option>UPDATE</option>
+          <option>DELETE</option>
+          <option>REPLACE</option>
+          <option>MERGE</option>
+          <option>CALL</option>
+          <option>DDL</option>
+          <option value="OTHER">其他</option>
+        </select>
+      </label>
+      <label class="search">
+        <svg viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.6"/><path d="m10 10 4 4"/></svg>
+        <input id="query" type="search" aria-label="搜索 SQL、Mapper 或线程" spellcheck="false" placeholder="搜索 SQL、Mapper 或线程">
+      </label>
+    </div>
+  </header>
+  <main id="layout" hidden>
+    <nav aria-label="实时 SQL 记录" id="list"><div id="rows"></div></nav>
+    <section>
+      <div class="meta">
+        <span id="source"></span>
+        <span id="editState" title="可直接修改右侧 SQL，修改仅保留在本次会话中">可编辑</span>
+        <button id="revert" type="button" title="放弃当前记录的修改，恢复捕获的 SQL" hidden>恢复原文</button>
+        <button id="format" aria-pressed="true" type="button" title="切换 SQL 子句分行显示">分行</button>
+        <button id="select" type="button" title="选中下方 SQL，可按 Ctrl+C 复制">选中 SQL</button>
+      </div>
+      <div id="warning" hidden></div>
+      <div class="editor">
+        <pre id="highlight" aria-hidden="true"></pre>
+        <textarea id="sql" aria-label="编辑 SQL" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="soft"></textarea>
+      </div>
+    </section>
+  </main>
+  <div id="empty">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v18c0 2 5 4 11 4M27 8v6M5 17c0 2 5 4 11 4"/><path class="wave" d="M15 25h4l2-8 4 14 3-9h5"/></svg>
+    <strong id="emptyTitle">等待 MyBatis 日志</strong>
+    <div id="help">从 OpenIDEA 的 Run 或 Debug 启动应用，触发一次 Mapper 查询。</div>
+  </div>
+  <footer><span id="summary">共 0 条</span><span id="note" role="status"></span><span class="session">仅本次会话</span></footer>
+  <script src="sql.js"></script>
+  <script src="editor.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
