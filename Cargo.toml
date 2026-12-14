@@ -1,0 +1,23 @@
+# @author houjinbao
+[package]
+name = "mybatis-live-log"
+version = "1.2.0"
+edition = "2024"
+authors = ["Hlmove"]
+license = "Apache-2.0"
+repository = "https://github.com/Hlmove/openidea-mybatis-live-log"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# OpenIDEA v0.1.60, SDK 和 WIT 随源码提供，构建时无需访问 Git 仓库。
+openidea-plugin = { path = "vendor/openidea-plugin" }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "debuginfo"
+panic = "abort"
