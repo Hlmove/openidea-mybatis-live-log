@@ -1,0 +1,25 @@
+# @author houjinbao
+name: Verify MyBatis Live Log 1.2.0
+on:
+  push:
+    branches: [codex/package-1.2.0]
+    paths: [.github/workflows/verify-1.2.0.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the public release against OpenIDEA 0.1.60
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error https://github.com/l0ng-ai/openidea/releases/download/v0.1.60/openidea-plugin-linux-x86_64.gz -o cli.gz
+          echo '53625d2445b8737127d0f80c924d060c8e2700707df0242456b0ae20abf4a809  cli.gz' | sha256sum -c -
+          gzip -dc cli.gz > openidea-plugin
+          chmod +x openidea-plugin
+          file=hlmove.mybatis-live-log-1.2.0.oiplugin
+          curl --fail --location --retry 3 --silent --show-error "https://github.com/Hlmove/openidea-mybatis-live-log/releases/download/v1.2.0/$file" -o "$file"
+          echo "74a8c5a102ec49935945f28eeab0aca719705ad1951c309c9484fe08aabcabfa  $file" | sha256sum -c -
+          ./openidea-plugin --version
+          ./openidea-plugin check "$file"
