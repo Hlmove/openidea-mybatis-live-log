@@ -1,0 +1,36 @@
+# @author houjinbao
+id = "hlmove.mybatis-live-log"
+name = "MyBatis Live Log"
+version = "1.2.0"
+authors = ["Hlmove"]
+license = "Apache-2.0"
+homepage = "https://github.com/Hlmove/openidea-mybatis-live-log"
+description = "实时还原 Run / Debug 控制台中的 MyBatis SQL。支持分轮计数、类型筛选、关键词搜索和参数编辑。修改仅保留在当前面板内存中，不写项目文件，不执行 SQL。"
+change-notes = "支持按 SQL 类型和关键词组合筛选。右侧可直接编辑、选中复制或恢复原文。切换记录会保留各自的修改，计数仍以原始日志为准。"
+categories = ["tools"]
+engines.openidea = "^1.23"
+wasm = "dist/plugin.wasm"
+icon = "icon.svg"
+activation = ["on-event:run-output", "on-view:live-sql", "on-command:open"]
+
+[capabilities]
+required = ["run.output"]
+
+[capabilities.reasons]
+"run.output" = "在受信任的项目中接收运行和调试输出，匹配 MyBatis 的 Preparing 与 Parameters 行。记录仅保留在本次会话内存中。"
+
+[[contributes.views]]
+id = "live-sql"
+title = "MyBatis Live Log"
+location = "bottom"
+icon = "icon.svg"
+web = "web/index.html"
+
+[[contributes.commands]]
+id = "open"
+title = "MyBatis Live Log · 查看实时 SQL"
+category = "MyBatis Live Log"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open"

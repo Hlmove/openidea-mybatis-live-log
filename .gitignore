@@ -1,0 +1,11 @@
+# @author houjinbao
+/target/
+/dist/
+*.oiplugin
+*.key
+*.pem
+*.log
+*.tmp
+/.openidea/
+/.idea/
+/.env*
